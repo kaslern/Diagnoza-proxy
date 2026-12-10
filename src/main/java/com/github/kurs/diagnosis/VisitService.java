@@ -31,7 +31,7 @@ public class VisitService {
         if (!getVisit(id).isFree()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "visit " + id + " is booked");
         }
-        return book(id, patientName);
+        return this.book(id, patientName);
     }
 
 
@@ -42,13 +42,13 @@ public class VisitService {
     }
 
     // przesunięcie wizyty: zmiana godziny w osobnej metodzie, żeby było czytelniej
+    @Transactional
     public Visit reschedule(Long id, LocalDateTime startsAt) {
         Visit visit = getVisit(id);
         applyReschedule(visit, startsAt);
         return visit;
     }
 
-    @Transactional
     private void applyReschedule(Visit visit, LocalDateTime startsAt) {
         visit.moveTo(startsAt);
     }
